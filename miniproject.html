@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>College Event Management</title>
+
+  <!-- ============ CSS: how the page LOOKS ============ -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f4f4;
+    }
+
+    /* Top bar */
+    header {
+      background-color: #1d2a4d;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    /* Menu links */
+    nav a {
+      color: white;
+      margin: 0 12px;
+      text-decoration: none;
+    }
+
+    /* Each section of the page */
+    section {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    /* A box for each event */
+    .event {
+      background-color: white;
+      border: 1px solid #cccccc;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+
+    .event h3 {
+      margin: 0 0 8px 0;
+      color: #1d2a4d;
+    }
+
+    /* Registration form */
+    form {
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #cccccc;
+    }
+
+    input, select {
+      display: block;
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0 15px 0;
+      box-sizing: border-box;
+    }
+
+    button {
+      background-color: #f2b53a;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* Table of registered students */
+    table {
+      width: 100%;
+      background-color: white;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid #cccccc;
+      padding: 8px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #dddddd;
+    }
+
+    footer {
+      background-color: #1d2a4d;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============ HTML: the CONTENT of the page ============ -->
+
+  <!-- 1. Header -->
+  <header>
+    <h1>College Event Management</h1>
+    <nav>
+      <a href="#events">Events</a>
+      <a href="#register">Register</a>
+      <a href="#students">Registered Students</a>
+    </nav>
+  </header>
+
+  <!-- 2. List of events (to add an event, copy one block and change the text) -->
+  <section id="events">
+    <h2>Upcoming Events</h2>
+
+    <div class="event">
+      <h3>Hack Night</h3>
+      <p>Date: 20 December 2026</p>
+      <p>Venue: Computer Lab</p>
+    </div>
+
+    <div class="event">
+      <h3>Cultural Fest</h3>
+      <p>Date: 27 December 2026</p>
+      <p>Venue: Open Air Theatre</p>
+    </div>
+
+    <div class="event">
+      <h3>Cricket Tournament</h3>
+      <p>Date: 5 January 2027</p>
+      <p>Venue: College Ground</p>
+    </div>
+
+    <div class="event">
+      <h3>Placement Talk</h3>
+      <p>Date: 12 January 2027</p>
+      <p>Venue: Seminar Hall</p>
+    </div>
+  </section>
+
+  <!-- 3. Registration form -->
+  <section id="register">
+    <h2>Register for an Event</h2>
+
+    <form>
+      <label>Student Name</label>
+      <input type="text" id="studentName" placeholder="Enter your name">
+
+      <label>Email</label>
+      <input type="email" id="studentEmail" placeholder="Enter your email">
+
+      <label>Choose Event</label>
+      <select id="eventChoice">
+        <option>Hack Night</option>
+        <option>Cultural Fest</option>
+        <option>Cricket Tournament</option>
+        <option>Placement Talk</option>
+      </select>
+
+      <!-- When clicked, this runs the registerStudent() function below -->
+      <button type="button" onclick="registerStudent()">Register</button>
+
+      <p id="message"></p>
+    </form>
+  </section>
+
+  <!-- 4. Table of registered students -->
+  <section id="students">
+    <h2>Registered Students</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Event</th>
+        </tr>
+      </thead>
+      <tbody id="studentTable">
+        <!-- New rows are added here by JavaScript -->
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 5. Footer -->
+  <footer>
+    <p>College Event Management System</p>
+  </footer>
+
+
+  <!-- ============ JAVASCRIPT: what the page DOES ============ -->
+  <script>
+    function registerStudent() {
+
+      // Step 1: read what the student typed
+      var name = document.getElementById("studentName").value;
+      var email = document.getElementById("studentEmail").value;
+      var event = document.getElementById("eventChoice").value;
+
+      // Step 2: check that name and email are not empty
+      if (name === "" || email === "") {
+        document.getElementById("message").innerText = "Please fill in your name and email.";
+        return;   // stop here
+      }
+
+      // Step 3: add a new row to the table
+      var table = document.getElementById("studentTable");
+      var row = table.insertRow();        // create a new row
+      row.insertCell(0).innerText = name;   // first column
+      row.insertCell(1).innerText = email;  // second column
+      row.insertCell(2).innerText = event;  // third column
+
+      // Step 4: show a success message and clear the form
+      document.getElementById("message").innerText = "Thank you " + name + ", you are registered for " + event + "!";
+      document.getElementById("studentName").value = "";
+      document.getElementById("studentEmail").value = "";
+    }
+  </script>
+
+</body>
+</html>
